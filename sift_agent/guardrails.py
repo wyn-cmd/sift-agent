@@ -26,5 +26,8 @@ def validate_path(user_path: str) -> Path:
     return target
 
 def check_tool(tool_name: str):
+    # Ensure tool name is a valid string before checking permissions
+    if not isinstance(tool_name, str):
+        raise ValueError('tool name must be a string')
     if tool_name not in ALLOWED_TOOLS:
         raise ToolNotAllowed(f'{tool_name} not allowed')
